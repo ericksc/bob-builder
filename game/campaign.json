@@ -1,0 +1,323 @@
+{
+  "books": [
+    [
+      "Learning Python",
+      "Mark Lutz",
+      "https://www.oreilly.com/library/view/learning-python-6th/9781098171292/"
+    ],
+    [
+      "Python for Data Analysis",
+      "Wes McKinney",
+      "https://wesmckinney.com/book/"
+    ],
+    [
+      "Python Data Science Handbook",
+      "Jake VanderPlas",
+      "https://jakevdp.github.io/PythonDataScienceHandbook/"
+    ]
+  ],
+  "ranks": [
+    [
+      "Novice",
+      "Signal Academy",
+      "First Contact",
+      "Learn how Python stores values, makes decisions, and repeats work."
+    ],
+    [
+      "Explorer",
+      "Outer Relay",
+      "Relay Navigator",
+      "Build reusable functions and work with collections."
+    ],
+    [
+      "Advanced",
+      "Telemetry Lab",
+      "Data Architect",
+      "Clean, group, and analyze real structures with NumPy and pandas."
+    ],
+    [
+      "Expert",
+      "Research Array",
+      "Research Laureate",
+      "Turn measurements into visualizations and evaluate predictions."
+    ],
+    [
+      "God Level",
+      "Crown Station",
+      "Python Ascendant",
+      "Build robust, evaluated data pipelines and clear the final boss."
+    ]
+  ],
+  "lessons": [
+    {
+      "title": "First Signal",
+      "topic": "Strings",
+      "brief": "Write beacon(name). Return 'Signal received: ' followed by name.",
+      "hint": "f-strings insert expressions inside braces, such as f'Pilot {name}'.",
+      "book": 0,
+      "pkg": "",
+      "xp": 100,
+      "coins": 25,
+      "starter": "def beacon(name):\n    # Write your solution here.\n    pass\n",
+      "solution": "def beacon(name):\n    return f'Signal received: {name}'\n",
+      "prelude": "",
+      "checks": [
+        "assert beacon('Nova') == 'Signal received: Nova'",
+        "assert beacon('Iris') == 'Signal received: Iris'",
+        "assert beacon('') == 'Signal received: '"
+      ]
+    },
+    {
+      "title": "Shield Protocol",
+      "topic": "Conditionals",
+      "brief": "Return 'danger' below 25, 'warning' from 25 through 59, and 'ready' from 60 onward.",
+      "hint": "Check the smallest threshold first. Each return exits the function.",
+      "book": 0,
+      "pkg": "",
+      "xp": 100,
+      "coins": 25,
+      "starter": "def shield(level):\n    # Write your solution here.\n    pass\n",
+      "solution": "def shield(level):\n    if level < 25:\n        return 'danger'\n    if level < 60:\n        return 'warning'\n    return 'ready'\n",
+      "prelude": "",
+      "checks": [
+        "assert shield(24) == 'danger'",
+        "assert shield(25) == shield(59) == 'warning'",
+        "assert shield(60) == shield(100) == 'ready'"
+      ]
+    },
+    {
+      "title": "Fuel Sweep",
+      "topic": "Loops",
+      "brief": "Return the sum of positive readings. Skip zero and negative values.",
+      "hint": "Start a total at zero. A for loop visits every reading in order.",
+      "book": 0,
+      "pkg": "",
+      "xp": 100,
+      "coins": 25,
+      "starter": "def fuel(readings):\n    # Write your solution here.\n    pass\n",
+      "solution": "def fuel(readings):\n    total = 0\n    for reading in readings:\n        if reading > 0:\n            total += reading\n    return total\n",
+      "prelude": "",
+      "checks": [
+        "assert fuel([2,-9,0,3]) == 5",
+        "assert fuel([]) == 0",
+        "assert fuel([-2,7,4]) == 11"
+      ]
+    },
+    {
+      "title": "Cargo Manifest",
+      "topic": "Dictionaries",
+      "brief": "Return a dictionary mapping each cargo code to its number of occurrences.",
+      "hint": "counts.get(code, 0) supplies zero before a code has been seen.",
+      "book": 0,
+      "pkg": "",
+      "xp": 200,
+      "coins": 50,
+      "starter": "def manifest(codes):\n    # Write your solution here.\n    pass\n",
+      "solution": "def manifest(codes):\n    counts = {}\n    for code in codes:\n        counts[code] = counts.get(code, 0) + 1\n    return counts\n",
+      "prelude": "",
+      "checks": [
+        "assert manifest(['ore','ice','ore']) == {'ore':2,'ice':1}",
+        "assert manifest([]) == {}",
+        "assert manifest(['x','x','x']) == {'x':3}"
+      ]
+    },
+    {
+      "title": "Decode the Relay",
+      "topic": "Exceptions",
+      "brief": "Convert each item to an integer. Skip items that cause ValueError or TypeError. Return a list in input order.",
+      "hint": "Wrap int(value) with try and catch both exceptions using a tuple.",
+      "book": 0,
+      "pkg": "",
+      "xp": 200,
+      "coins": 50,
+      "starter": "def decode(values):\n    # Write your solution here.\n    pass\n",
+      "solution": "def decode(values):\n    result = []\n    for value in values:\n        try:\n            result.append(int(value))\n        except (ValueError, TypeError):\n            continue\n    return result\n",
+      "prelude": "",
+      "checks": [
+        "assert decode(['8','?',None,'-2']) == [8,-2]",
+        "assert decode([]) == []",
+        "assert decode([3,'4',[]]) == [3,4]"
+      ]
+    },
+    {
+      "title": "Pulse Stream",
+      "topic": "Generators",
+      "brief": "Implement a generator yielding the square of each positive value. Skip zero and negatives.",
+      "hint": "yield emits one value and pauses the function until the next value is requested.",
+      "book": 0,
+      "pkg": "",
+      "xp": 200,
+      "coins": 50,
+      "starter": "def pulses(values):\n    # Write your solution here.\n    pass\n",
+      "solution": "def pulses(values):\n    for value in values:\n        if value > 0:\n            yield value ** 2\n",
+      "prelude": "",
+      "checks": [
+        "assert iter(p := pulses([2,-1,3,0])) is p and list(p) == [4,9]",
+        "assert list(pulses([])) == []",
+        "assert next(pulses(iter([5]))) == 25"
+      ]
+    },
+    {
+      "title": "Vector Array",
+      "topic": "NumPy",
+      "brief": "Return a NumPy array of readings scaled from volts to millivolts. Accept a list or NumPy array.",
+      "hint": "np.asarray(values) converts list inputs into arrays. Multiplication then applies element by element.",
+      "book": 1,
+      "pkg": "numpy",
+      "xp": 300,
+      "coins": 75,
+      "starter": "def millivolts(values):\n    # Write your solution here.\n    pass\n",
+      "solution": "def millivolts(values):\n    return np.asarray(values) * 1000\n",
+      "prelude": "import numpy as np",
+      "checks": [
+        "assert isinstance(millivolts([1]), np.ndarray)",
+        "assert np.allclose(millivolts([0.5,-1,2]), [500,-1000,2000])",
+        "assert np.allclose(millivolts(np.array([3,4])), [3000,4000])"
+      ]
+    },
+    {
+      "title": "Sensor Cleanup",
+      "topic": "pandas",
+      "brief": "Return a new DataFrame with missing temperatures filled with the median temperature. Preserve other columns and the index.",
+      "hint": "Copy the frame first. Series.fillna can take the result of Series.median.",
+      "book": 1,
+      "pkg": "pandas",
+      "xp": 300,
+      "coins": 75,
+      "starter": "def clean(frame):\n    # Write your solution here.\n    pass\n",
+      "solution": "def clean(frame):\n    result = frame.copy()\n    result['temp'] = result['temp'].fillna(result['temp'].median())\n    return result\n",
+      "prelude": "import pandas as pd",
+      "checks": [
+        "f = pd.DataFrame({'temp':[2.,None,8.], 'id':[1,2,3]}, index=[5,6,7]); assert clean(f)['temp'].tolist() == [2.,5.,8.]",
+        "f = pd.DataFrame({'temp':[None,4.]}); clean(f); assert pd.isna(f.iloc[0,0])",
+        "f = pd.DataFrame({'temp':[4.,None], 'tag':['a','b']}, index=[9,8]); assert clean(f)['tag'].equals(f['tag'])"
+      ]
+    },
+    {
+      "title": "Relay Totals",
+      "topic": "GroupBy",
+      "brief": "Return a pandas Series containing the sum of energy for each site. Sort by site label.",
+      "hint": "Group by 'site', select 'energy', and apply sum. Use sort_index for explicit ordering.",
+      "book": 1,
+      "pkg": "pandas",
+      "xp": 300,
+      "coins": 75,
+      "starter": "def site_totals(frame):\n    # Write your solution here.\n    pass\n",
+      "solution": "def site_totals(frame):\n    return frame.groupby('site')['energy'].sum().sort_index()\n",
+      "prelude": "import pandas as pd",
+      "checks": [
+        "f = pd.DataFrame({'site':['B','A','B'],'energy':[2,4,5]}); assert list(site_totals(f).items()) == [('A',4),('B',7)]",
+        "f = pd.DataFrame({'site':['X','X'], 'energy':[-3,1]}); assert site_totals(f)['X'] == -2",
+        "f = pd.DataFrame({'site':['Z'],'energy':[0]}); assert site_totals(f).name == 'energy'"
+      ]
+    },
+    {
+      "title": "Visual Signal",
+      "topic": "Matplotlib",
+      "brief": "Draw a line of time against temperature on the supplied Axes. Label the axes Time and Temperature. Return the Axes.",
+      "hint": "Use ax.plot(x, y), ax.set_xlabel, and ax.set_ylabel.",
+      "book": 2,
+      "pkg": "matplotlib",
+      "xp": 400,
+      "coins": 100,
+      "starter": "def plot_signal(ax, time, temperature):\n    # Write your solution here.\n    pass\n",
+      "solution": "def plot_signal(ax, time, temperature):\n    ax.plot(time, temperature)\n    ax.set_xlabel('Time')\n    ax.set_ylabel('Temperature')\n    return ax\n",
+      "prelude": "import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt",
+      "checks": [
+        "fig, ax = plt.subplots(); assert plot_signal(ax,[1,2],[3,4]) is ax",
+        "fig, ax = plt.subplots(); plot_signal(ax,[2,4],[8,1]); assert list(ax.lines[0].get_xdata()) == [2,4] and list(ax.lines[0].get_ydata()) == [8,1]",
+        "fig, ax = plt.subplots(); plot_signal(ax,[],[]); assert (ax.get_xlabel(), ax.get_ylabel()) == ('Time','Temperature')"
+      ]
+    },
+    {
+      "title": "Error Radar",
+      "topic": "Model metrics",
+      "brief": "Return the mean absolute error between actual and predicted values as a float. Inputs are paired nonempty lists.",
+      "hint": "Pair values with zip, take abs(a - p) for each pair, then average the differences.",
+      "book": 2,
+      "pkg": "",
+      "xp": 400,
+      "coins": 100,
+      "starter": "def error(actual, predicted):\n    # Write your solution here.\n    pass\n",
+      "solution": "def error(actual, predicted):\n    return sum(abs(a - p) for a, p in zip(actual, predicted)) / len(actual)\n",
+      "prelude": "",
+      "checks": [
+        "assert error([1,5],[3,4]) == 1.5",
+        "assert error([-3,4],[-3,4]) == 0.0",
+        "assert isinstance(error([0],[2]), float) and error([0],[2]) == 2.0"
+      ]
+    },
+    {
+      "title": "Fit the Flight Path",
+      "topic": "Linear regression",
+      "brief": "Fit a scikit-learn LinearRegression to training data. Return its predictions for X_test. Each X is a 2D array or a list of feature rows.",
+      "hint": "Use LinearRegression().fit(X_train, y_train), then call predict(X_test).",
+      "book": 2,
+      "pkg": "sklearn",
+      "xp": 400,
+      "coins": 100,
+      "starter": "def forecast(X_train, y_train, X_test):\n    # Write your solution here.\n    pass\n",
+      "solution": "def forecast(X_train, y_train, X_test):\n    model = LinearRegression().fit(X_train, y_train)\n    return model.predict(X_test)\n",
+      "prelude": "import numpy as np\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler",
+      "checks": [
+        "assert abs(forecast([[0],[1],[2]],[1,3,5],[[5]])[0] - 11) < 1e-8",
+        "assert abs(forecast([[0],[1],[2]],[4,4,4],[[99]])[0] - 4) < 1e-8",
+        "assert len(forecast([[1],[2]],[2,4],[[0],[3]])) == 2"
+      ]
+    },
+    {
+      "title": "Stable Orbit",
+      "topic": "Feature scaling",
+      "brief": "Standardize each column using training means and standard deviations. Return only the standardized test rows. Use a scale of 1 for a constant training column.",
+      "hint": "Use StandardScaler().fit(train).transform(test). Learn scaling parameters from training rows only.",
+      "book": 2,
+      "pkg": "sklearn",
+      "xp": 500,
+      "coins": 125,
+      "starter": "def standardize(train, test):\n    # Write your solution here.\n    pass\n",
+      "solution": "def standardize(train, test):\n    scaler = StandardScaler().fit(train)\n    return scaler.transform(test)\n",
+      "prelude": "import numpy as np\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler",
+      "checks": [
+        "assert np.allclose(standardize([[0,9],[2,9]], [[4,10]]), [[3,1]])",
+        "assert np.allclose(standardize([[2],[6]], [[4],[6]]), [[0],[1]])",
+        "assert np.allclose(standardize([[2,0],[2,10]], [[2,5]]), [[0,0]])"
+      ]
+    },
+    {
+      "title": "Cross-Validation Array",
+      "topic": "Pipelines",
+      "brief": "Return the mean validation MAE from unshuffled K-fold cross-validation. In each fold, fit a median imputer followed by linear regression.",
+      "hint": "Use make_pipeline, SimpleImputer, LinearRegression, and cross_val_score. Negate the mean of the negative MAE scores.",
+      "book": 2,
+      "pkg": "sklearn",
+      "xp": 500,
+      "coins": 125,
+      "starter": "def score_model(X, y, folds):\n    # Write your solution here.\n    pass\n",
+      "solution": "def score_model(X, y, folds):\n    model = make_pipeline(SimpleImputer(strategy='median'), LinearRegression())\n    return float(-cross_val_score(model, X, y, cv=folds, scoring='neg_mean_absolute_error').mean())\n",
+      "prelude": "import numpy as np\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler",
+      "checks": [
+        "assert abs(score_model([[0],[1],[2],[3]],[1,3,5,7],2)) < 1e-8",
+        "X = [[0.],[1.],[np.nan],[3.],[4.],[5.]]; y = [0,1,3,3,4,6]; ref = -cross_val_score(make_pipeline(SimpleImputer(strategy='median'), LinearRegression()), X, y, cv=3, scoring='neg_mean_absolute_error').mean(); assert np.isclose(score_model(X,y,3),ref)",
+        "assert isinstance(score_model([[0],[1],[2],[3]],[0,2,3,9],2),float)"
+      ]
+    },
+    {
+      "title": "The Crown Station",
+      "topic": "Final boss",
+      "brief": "Fit median imputation, standardization, and linear regression on training rows. Predict on held-out rows. Return a dictionary with predictions as a list and mae as a float.",
+      "hint": "Build a pipeline in that order. Call fit only on training data, then predict and calculate mean_absolute_error against y_test.",
+      "book": 2,
+      "pkg": "sklearn",
+      "xp": 500,
+      "coins": 125,
+      "starter": "def mission_report(X_train, y_train, X_test, y_test):\n    # Write your solution here.\n    pass\n",
+      "solution": "def mission_report(X_train, y_train, X_test, y_test):\n    model = make_pipeline(SimpleImputer(strategy='median'), StandardScaler(), LinearRegression())\n    model.fit(X_train, y_train)\n    predictions = model.predict(X_test)\n    return {'predictions': predictions.tolist(), 'mae': float(mean_absolute_error(y_test, predictions))}\n",
+      "prelude": "import numpy as np\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler",
+      "checks": [
+        "r = mission_report([[0],[1],[2]],[1,3,5],[[3],[4]],[7,10]); assert np.allclose(r['predictions'],[7,9]) and np.isclose(r['mae'],.5)",
+        "r = mission_report([[0.],[np.nan],[2.]],[1,3,5],[[np.nan],[4.]],[3,9]); assert np.allclose(r['predictions'],[3,9]) and np.isclose(r['mae'],0)",
+        "r = mission_report([[0,5],[2,5]],[2,6],[[1,5]],[5]); assert isinstance(r['predictions'],list) and isinstance(r['mae'],float) and np.isclose(r['mae'],1)"
+      ]
+    }
+  ]
+}
